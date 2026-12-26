@@ -1,0 +1,13 @@
+{
+  "name": "idara-rdv-emulators",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:rules": "node --test test/rules.test.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0",
+    "firebase-tools": "^15.0.0"
+  }
+}

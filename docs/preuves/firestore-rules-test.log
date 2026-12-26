@@ -1,0 +1,42 @@
+# Chemins du poste d’origine anonymisés pour la livraison Windows ; résultats et compteurs conservés.
+[2026-12-03T16:54:52.270Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e45c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+false for 'create' @ L36, false for 'create' @ L100, evaluation error at L37:21 for 'update' @ L37, false for 'update' @ L100, false for 'create' @ L36, false for 'create' @ L100
+✔ création de profil : impossible de se nommer agent (132.722542ms)
+[2026-12-03T16:54:52.300Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e45f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L37:21 for 'update' @ L37, false for 'update' @ L100, false for 'update' @ L37, false for 'update' @ L100
+✔ modification du rôle et lecture d’autrui refusées (34.404667ms)
+✔ réservation atomique complète autorisée (26.29725ms)
+[2026-12-03T16:54:52.360Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e464 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L79:21 for 'create' @ L79, false for 'create' @ L100, evaluation error at L80:21 for 'update' @ L80, false for 'update' @ L100, false for 'create' @ L79, false for 'create' @ L100
+✔ rendez-vous sans verrou ni compteur refusé (23.592416ms)
+[2026-12-03T16:54:52.380Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e466 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L63:21 for 'update' @ L63, false for 'update' @ L100, false for 'update' @ L63, false for 'update' @ L100
+✔ citoyen ne modifie pas directement la capacité (20.219208ms)
+[2026-12-03T16:54:52.409Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e469 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L63:21 for 'update' @ L63, false for 'update' @ L100, false for 'update' @ L63, false for 'update' @ L100
+[2026-12-03T16:54:52.419Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e46a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L63:21 for 'update' @ L63, false for 'update' @ L100, false for 'update' @ L63, false for 'update' @ L100
+✔ agent limité à son administration et compteur protégé (38.201709ms)
+✔ rendez-vous privés, agent attribué autorisé (58.929125ms)
+[2026-12-03T16:54:52.509Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e471 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L80:21 for 'update' @ L80, false for 'update' @ L100, false for 'update' @ L80, false for 'update' @ L100
+✔ annulation avec libération atomique (31.42525ms)
+✔ déplacement atomique et révocation de l’ancien QR (49.836666ms)
+[2026-12-03T16:54:52.593Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e477 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L80:21 for 'update' @ L80, false for 'update' @ L100, false for 'update' @ L80, false for 'update' @ L100
+✔ validation anticipée interdite même pour l’agent (34.046959ms)
+[2026-12-03T16:54:52.629Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e47b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L80:21 for 'update' @ L80, false for 'update' @ L100, false for 'update' @ L80, false for 'update' @ L100
+✔ validation pendant le créneau et usage unique (36.412ms)
+[2026-12-03T16:54:52.651Z]  @firebase/firestore: Firestore (13.4.0): GrpcConnection RPC 'Write' stream 0x20a4e47d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+evaluation error at L79:21 for 'create' @ L79, false for 'create' @ L100, evaluation error at L80:21 for 'update' @ L80, false for 'update' @ L100, evaluation error at L63:21 for 'update' @ L63, false for 'update' @ L100, evaluation error at L41:22 for 'create' @ L41, false for 'create' @ L100, false for 'update' @ L43, false for 'update' @ L100, evaluation error at L91:21 for 'create' @ L91, false for 'create' @ L100, false for 'update' @ L93, false for 'update' @ L100, false for 'create' @ L41, false for 'create' @ L100, false for 'create' @ L91, false for 'create' @ L100, false for 'update' @ L63, false for 'update' @ L100, false for 'create' @ L79, false for 'create' @ L100
+✔ une fausse administration et un horaire divergent sont rejetés (21.932458ms)
+✔ concurrence Firestore : six demandes pour deux places (4293.221709ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4931.329125

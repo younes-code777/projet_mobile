@@ -1,0 +1,50 @@
+# Chemins du poste d’origine anonymisés pour la livraison Windows ; résultats et compteurs conservés.
+
+┌─────────────────────────────────────────────────────────┐
+│ A new version of Flutter is available!                  │
+│                                                         │
+│ To update to the latest version, run "flutter upgrade". │
+└─────────────────────────────────────────────────────────┘
+[✓] Flutter (Channel stable, 3.44.0, on macOS 26.6.2 25G83 darwin-arm64, locale fr-MA) [254ms]
+    • Flutter version 3.44.0 on channel stable at <CHEMIN_POSTE_ORIGINE>
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 559ffa3f75 (7 months ago), 2026-05-15 14:13:13 -0700
+    • Engine revision 4c525dac5e
+    • Dart version 3.12.0
+    • DevTools version 2.57.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, enable-uiscene-migration
+
+[!] Android toolchain - develop for Android devices (Android SDK version 36.1.0) [1 891ms]
+    • Android SDK at <CHEMIN_POSTE_ORIGINE>
+    • Emulator version 36.5.11.0 (build_id 15261927) (CL:N/A)
+    • Platform android-36.1, build-tools 36.1.0
+    • Java binary at: <CHEMIN_POSTE_ORIGINE> Studio.app/Contents/jbr/Contents/Home/bin/java
+      This is the JDK bundled with the latest Android Studio installation on this machine.
+      To manually set the JDK path, use: `flutter config --jdk-dir="path/to/jdk"`.
+    • Java version OpenJDK Runtime Environment (build 21.0.10+-117844308-b1163.108)
+    ! Some Android licenses not accepted. To resolve this, run: flutter doctor --android-licenses
+
+[!] Xcode - develop for iOS and macOS [70ms]
+    ✗ Xcode installation is incomplete; a full installation is necessary for iOS and macOS development.
+      Download at: https://developer.apple.com/xcode/
+      Or install Xcode via the App Store.
+      Once installed, run:
+        sudo xcode-select --switch <CHEMIN_POSTE_ORIGINE>
+        sudo xcodebuild -runFirstLaunch
+    ! CocoaPods not installed.
+        CocoaPods is a package manager for iOS or macOS platform code.
+        Without CocoaPods, plugins will not work on iOS or macOS.
+        For more info, see https://flutter.dev/to/platform-plugins
+      For installation instructions, see https://guides.cocoapods.org/using/getting-started.html#installation
+
+[✓] Chrome - develop for the web [27ms]
+    • Chrome at <CHEMIN_POSTE_ORIGINE> Chrome.app/Contents/MacOS/Google Chrome
+
+[✓] Connected device (2 available) [3,2s]
+    • macOS (desktop) • macos  • darwin-arm64   • macOS 26.6.2 25G83 darwin-arm64
+    • Chrome (web)    • chrome • web-javascript • Google Chrome 158.0.8127.89
+
+[✓] Network resources [303ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 2 categories.

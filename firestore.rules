@@ -1,0 +1,102 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function me() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+  function citizen() { return signed() && me().role == 'citizen'; }
+  function agent(admin) { return signed() && me().role == 'agent' && me().administrationId == admin; }
+  function app(id) { return get(/databases/$(database)/documents/appointments/$(id)).data; }
+  function afterApp(id) { return getAfter(/databases/$(database)/documents/appointments/$(id)).data; }
+  function slot(id) { return get(/databases/$(database)/documents/time_slots/$(id)).data; }
+  function afterSlot(id) { return getAfter(/databases/$(database)/documents/time_slots/$(id)).data; }
+  function lockAfter(a,id) { return getAfter(/databases/$(database)/documents/users/$(a.userId)/occupied/$(a.lockId)).data.appointmentId == id; }
+  function qrAfter(a,id) { return getAfter(/databases/$(database)/documents/qr_refs/$(a.qrRef)).data.appointmentId == id; }
+  function released(a) { return !existsAfter(/databases/$(database)/documents/users/$(a.userId)/occupied/$(a.lockId)); }
+  function future(ms) { return ms is int && ms > request.time.toMillis(); }
+  function recent(ms) { return ms is int && ms >= request.time.toMillis()-300000 && ms <= request.time.toMillis()+300000; }
+  function shape(a) {
+   return a.keys().hasAll(['reference','userId','serviceId','administrationId','slotId','start','status','qrRef','createdAt','updatedAt','lockId'])
+    && a.keys().hasOnly(['reference','userId','serviceId','administrationId','slotId','start','status','qrRef','createdAt','updatedAt','lockId'])
+    && a.reference is string && a.reference.matches('IRD-[A-Z0-9_-]{8}')
+    && a.userId is string && a.serviceId is string && a.administrationId is string && a.slotId is string
+    && a.start is int && a.qrRef is string && a.qrRef.matches('[A-Za-z0-9_-]{32}') && a.lockId is string
+    && a.createdAt is int && recent(a.updatedAt);
+  }
+  function reservation(a,id) {
+   let s=slot(a.slotId);
+   let ns=afterSlot(a.slotId);
+   return future(a.start) && s.active && get(/databases/$(database)/documents/services/$(a.serviceId)).data.active
+    && a.serviceId==s.serviceId && a.administrationId==s.administrationId && a.start==s.start && a.lockId==s.lockId
+    && s.bookedCount < s.capacity && ns.bookedCount==s.bookedCount+1 && ns.lastAppointmentId==id
+    && lockAfter(a,id) && qrAfter(a,id);
+  }
+  function freed(a,id) { return afterSlot(a.slotId).bookedCount==slot(a.slotId).bookedCount-1 && afterSlot(a.slotId).lastAppointmentId==id && released(a); }
+  match /users/{uid} {
+   allow read: if signed() && request.auth.uid==uid;
+   allow create: if signed() && request.auth.uid==uid && request.resource.data.keys().hasOnly(['name','email','phone','role','administrationId']) && request.resource.data.role=='citizen' && request.resource.data.administrationId==null && request.resource.data.email==request.auth.token.email && request.resource.data.name is string && request.resource.data.name.size()>=2 && request.resource.data.phone is string;
+   allow update: if signed() && request.auth.uid==uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone']) && request.resource.data.name is string && request.resource.data.name.size()>=2 && request.resource.data.name.size()<=100 && request.resource.data.phone is string && request.resource.data.phone.size()<=20;
+   allow delete: if false;
+   match /occupied/{key} {
+    allow read: if signed() && request.auth.uid==uid;
+    allow create: if citizen() && request.auth.uid==uid && request.resource.data.keys().hasOnly(['appointmentId']) && afterApp(request.resource.data.appointmentId).userId==uid && afterApp(request.resource.data.appointmentId).lockId==key && afterApp(request.resource.data.appointmentId).status=='confirmed';
+    allow delete: if citizen() && request.auth.uid==uid && app(resource.data.appointmentId).userId==uid && (afterApp(resource.data.appointmentId).status=='cancelled' || afterApp(resource.data.appointmentId).lockId!=key);
+    allow update: if false;
+   }
+  }
+  match /administrations/{id} { allow read: if signed(); allow write: if false; }
+  match /categories/{id} { allow read: if signed(); allow write: if false; }
+  match /services/{id} {
+   allow read: if signed();
+   allow update: if agent(resource.data.administrationId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','description','documents','active']) && request.resource.data.name is string && request.resource.data.name.size()>1 && request.resource.data.description is string && request.resource.data.documents is list && request.resource.data.active is bool;
+   allow create,delete: if false;
+  }
+  match /time_slots/{id} {
+   allow read: if signed();
+   function valid(s) {
+    return s.keys().hasOnly(['serviceId','administrationId','start','capacity','bookedCount','active','lockId','lastAppointmentId'])
+     && s.serviceId is string && s.administrationId is string && s.start is int && s.start%1800000==0
+     && s.lockId==string(int(s.start / 1800000)) && s.capacity is int && s.capacity>=1 && s.capacity<=50
+     && s.bookedCount is int && s.bookedCount>=0 && s.bookedCount<=s.capacity && s.active is bool
+     && get(/databases/$(database)/documents/services/$(s.serviceId)).data.administrationId==s.administrationId;
+   }
+   allow create: if agent(request.resource.data.administrationId) && valid(request.resource.data) && future(request.resource.data.start) && request.resource.data.bookedCount==0 && request.resource.data.lastAppointmentId=='';
+   allow update: if valid(request.resource.data) && (
+    (agent(resource.data.administrationId) && future(resource.data.start) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['capacity','active'])) ||
+    (citizen() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bookedCount','lastAppointmentId']) && countChange())
+   );
+   function countChange() {
+    let aid=request.resource.data.lastAppointmentId;
+    let a=afterApp(aid);
+    return a.userId==request.auth.uid && (
+      (request.resource.data.bookedCount==resource.data.bookedCount+1 && a.slotId==id && a.status=='confirmed' && (!exists(/databases/$(database)/documents/appointments/$(aid)) || app(aid).slotId!=id)) ||
+      (request.resource.data.bookedCount==resource.data.bookedCount-1 && app(aid).slotId==id && app(aid).status=='confirmed' && (a.status=='cancelled' || a.slotId!=id))
+    );
+   }
+   allow delete: if false;
+  }
+  match /appointments/{id} {
+   allow read: if signed() && (resource.data.userId==request.auth.uid || agent(resource.data.administrationId));
+   allow create: if citizen() && shape(request.resource.data) && request.resource.data.userId==request.auth.uid && request.resource.data.status=='confirmed' && recent(request.resource.data.createdAt) && reservation(request.resource.data,id);
+   allow update: if shape(request.resource.data) && (
+    (citizen() && resource.data.userId==request.auth.uid && resource.data.status=='confirmed' && resource.data.start>request.time.toMillis()+7200000 && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','slotId','start','lockId','qrRef','updatedAt']) && (
+     (request.resource.data.status=='cancelled' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']) && freed(resource.data,id)) ||
+     (request.resource.data.status=='confirmed' && request.resource.data.slotId!=resource.data.slotId && request.resource.data.qrRef!=resource.data.qrRef && freed(resource.data,id) && reservation(request.resource.data,id) && !existsAfter(/databases/$(database)/documents/qr_refs/$(resource.data.qrRef)))
+    )) ||
+    (agent(resource.data.administrationId) && resource.data.status=='confirmed' && request.resource.data.status=='completed' && request.time.toMillis()>=resource.data.start && request.time.toMillis()<resource.data.start+1800000 && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']))
+   );
+   allow delete: if false;
+  }
+  match /qr_refs/{qr} {
+   allow read: if false;
+   allow create: if citizen() && request.resource.data.keys().hasOnly(['appointmentId']) && afterApp(request.resource.data.appointmentId).userId==request.auth.uid && afterApp(request.resource.data.appointmentId).qrRef==qr && qr.matches('[A-Za-z0-9_-]{32}');
+   allow delete: if citizen() && app(resource.data.appointmentId).userId==request.auth.uid && afterApp(resource.data.appointmentId).qrRef!=qr;
+   allow update: if false;
+  }
+  match /notifications/{id} {
+   allow read: if signed() && resource.data.userId==request.auth.uid;
+   allow create: if citizen() && request.resource.data.keys().hasOnly(['userId','title','body','createdAt']) && request.resource.data.userId==request.auth.uid && request.resource.data.title is string && request.resource.data.title.size()<=100 && request.resource.data.body is string && request.resource.data.body.size()<=200 && recent(request.resource.data.createdAt);
+   allow update,delete: if false;
+  }
+  match /{document=**} { allow read,write: if false; }
+ }
+}

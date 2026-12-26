@@ -1,0 +1,55 @@
+{
+  "destination": "Younes Shoul / Windows hôte / Android cible",
+  "execution_windows": false,
+  "compilation_apk_pendant_migration": false,
+  "rapport_pdf_regenere": false,
+  "syntaxe_powershell": {
+    "BUILD_APK.ps1": {
+      "parse_sans_erreur": true,
+      "encodage": "UTF-8 avec BOM",
+      "sha256": "b84188c23648fb8b20708c39f721befa98ecfa0751533908a908a7abcca3ee6b"
+    },
+    "INSTALL_WINDOWS.ps1": {
+      "parse_sans_erreur": true,
+      "encodage": "UTF-8 avec BOM",
+      "sha256": "d93067f877b26f820dacc9b772731970125fa46572a4a613f0fde7083b583e47"
+    },
+    "RUN_DEMO.ps1": {
+      "parse_sans_erreur": true,
+      "encodage": "UTF-8 avec BOM",
+      "sha256": "b5cbe50ea705e944aae476bfd948fe061e5434db846aab7eff4ae338ac9afca9"
+    },
+    "_Idara.Common.ps1": {
+      "parse_sans_erreur": true,
+      "encodage": "UTF-8 avec BOM",
+      "sha256": "6a5122ffb4be0c0748f6b97be146db88cba7843bc28099f06a87848a2f2abafb"
+    }
+  },
+  "outils_verification": [
+    "Tree-sitter PowerShell (analyse syntaxique uniquement)",
+    "Lecture des journaux de tests existants",
+    "Validation structurelle et rendu du PPTX"
+  ],
+  "resultats_historiques": {
+    "flutter-test.log": {
+      "tests_reussis": 24,
+      "reexecution_windows": false
+    },
+    "firestore-rules-test.log": {
+      "tests_reussis": 13,
+      "reexecution_windows": false
+    }
+  },
+  "rapport_pdf_original_inchange_sha256": "9a8dec095cc494b555428e00e15d5aa6222eca1593c8b004c9b7c92b35a8cec1",
+  "sources_app_et_lockfile_inchanges": true,
+  "questions_reponses": 30,
+  "presentation": {
+    "diapositives": 15,
+    "notes": 15,
+    "sha256": "92eb581cda0d50412420927dae74a39aae20f753a968a2a03adf993181bfd9e7",
+    "format": "16:9",
+    "elements_editables": true,
+    "ouverture_powerpoint_windows_testee": false
+  },
+  "_anonymisation_livraison": "Chemins du poste d’origine anonymisés pour la livraison Windows ; résultats et compteurs conservés."
+}

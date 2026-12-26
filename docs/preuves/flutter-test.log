@@ -1,0 +1,28 @@
+# Chemins du poste d’origine anonymisés pour la livraison Windows ; résultats et compteurs conservés.
+00:00 +0: loading <PROJET_SOURCE>/test/repository_test.dart
+00:00 +0: <PROJET_SOURCE>/test/repository_test.dart: catalogue : huit services fictifs, deux administrations
+00:00 +1: <PROJET_SOURCE>/test/repository_test.dart: réservation persistée et capacité décrémentée
+00:00 +2: <PROJET_SOURCE>/test/repository_test.dart: double réservation du citoyen refusée
+00:00 +3: <PROJET_SOURCE>/test/repository_test.dart: capacité concurrente : exactement deux confirmations
+00:01 +4: <PROJET_SOURCE>/test/repository_test.dart: réservation passée refusée
+00:01 +5: <PROJET_SOURCE>/test/repository_test.dart: annulation libère la capacité
+00:01 +6: <PROJET_SOURCE>/test/repository_test.dart: annulation multiple refusée
+00:01 +7: <PROJET_SOURCE>/test/repository_test.dart: annulation tardive refusée
+00:01 +8: <PROJET_SOURCE>/test/repository_test.dart: un citoyen ne peut annuler pour autrui
+00:02 +9: <PROJET_SOURCE>/test/repository_test.dart: déplacement atomique et rotation QR
+00:02 +10: <PROJET_SOURCE>/test/repository_test.dart: déplacement impossible laisse la réservation intacte
+00:02 +11: <PROJET_SOURCE>/test/repository_test.dart: agent limité à son administration
+00:02 +12: <PROJET_SOURCE>/test/repository_test.dart: citoyen interdit de gestion des créneaux
+00:03 +13: <PROJET_SOURCE>/test/repository_test.dart: QR : prévisualisation sans consommer, puis validation unique
+00:03 +14: <PROJET_SOURCE>/test/repository_test.dart: QR : inconnu, annulé, anticipé et expiré refusés
+00:03 +15: <PROJET_SOURCE>/test/repository_test.dart: QR d’une autre administration refusé
+00:03 +16: <PROJET_SOURCE>/test/repository_test.dart: sérialisation rendez-vous sans donnée personnelle dans QR
+00:03 +17: <PROJET_SOURCE>/test/repository_test.dart: créneau non aligné refusé
+00:04 +18: <PROJET_SOURCE>/test/repository_test.dart: fichier SQLite survit à la fermeture et session restaurée
+00:04 +19: <PROJET_SOURCE>/test/repository_test.dart: inscription : mot de passe haché et connexion réelle locale
+00:06 +20: loading <PROJET_SOURCE>/test/widget_test.dart
+00:10 +20: <PROJET_SOURCE>/test/widget_test.dart: formulaire refuse adresse et mot de passe invalides
+00:10 +21: <PROJET_SOURCE>/test/widget_test.dart: navigation DEMO citoyen et catalogue
+00:11 +22: <PROJET_SOURCE>/test/widget_test.dart: navigation agent et statistiques calculées
+00:11 +23: <PROJET_SOURCE>/test/widget_test.dart: français/arabe et RTL réels
+00:12 +24: All tests passed!

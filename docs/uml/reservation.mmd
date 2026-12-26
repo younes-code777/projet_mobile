@@ -1,0 +1,21 @@
+sequenceDiagram
+ actor C as Citoyen
+ participant UI as BookingScreen
+ participant R as AppRepository
+ participant DB as SQLite ou Firestore
+ C->>UI: Choisir date et créneau
+ UI->>C: Afficher récapitulatif
+ C->>UI: Confirmer
+ UI->>R: book(user,slot)
+ R->>DB: Début transaction
+ R->>DB: Relire créneau et verrou citoyen
+ alt Capacité disponible et aucun conflit
+ R->>DB: Écrire rendez-vous, compteur, verrou et QR
+ DB-->>R: Commit atomique
+ R-->>UI: Rendez-vous confirmé
+ UI->>C: Afficher QR et programmer rappels
+ else Conflit ou créneau passé
+ DB-->>R: Refus sans modification
+ R-->>UI: Erreur compréhensible
+ UI-->>C: Choisir un autre créneau
+ end

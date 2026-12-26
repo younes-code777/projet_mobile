@@ -1,0 +1,12 @@
+flowchart LR
+ C[Citoyen] --> A([S'authentifier])
+ C --> B([Consulter catalogue])
+ C --> R([Réserver un créneau])
+ C --> M([Annuler ou déplacer])
+ C --> Q([Présenter confirmation QR])
+ C --> P([Modifier profil et paramètres])
+ G[Agent attribué] --> A
+ G --> D([Consulter planning et statistiques])
+ G --> S([Gérer services et créneaux])
+ G --> V([Vérifier et valider le QR])
+ V --> H([Contrôler administration, date et statut])

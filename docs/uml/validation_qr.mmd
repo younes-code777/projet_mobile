@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor A as Agent
+ participant UI as ScannerScreen
+ participant R as AppRepository
+ participant DB as Stockage
+ A->>UI: Scanner ou coller référence opaque
+ UI->>R: verifyQr(agent,qr)
+ R->>DB: Chercher rendez-vous autorisé
+ R->>R: Contrôler rôle, administration, horaire, statut
+ R-->>UI: Résultat sans consommer
+ A->>UI: Valider la présence
+ UI->>R: verifyQr(complete:true)
+ R->>DB: Transaction, relire statut
+ alt Toujours confirmé et dans le créneau
+ R->>DB: Passer à effectué
+ DB-->>UI: Commit confirmé
+ else Déjà utilisé ou non autorisé
+ DB-->>UI: Refus
+ end

@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+actor "Citoyen" as C
+actor "Agent attribué" as A
+rectangle "Idara RDV" {
+ usecase "S'authentifier" as Auth
+ usecase "Consulter administrations\net services" as Catalogue
+ usecase "Réserver un créneau" as Reserver
+ usecase "Vérifier capacité\net conflit personnel" as Capacite
+ usecase "Annuler / déplacer" as Modifier
+ usecase "Consulter la confirmation QR" as QR
+ usecase "Modifier profil / paramètres" as Profil
+ usecase "Gérer services et créneaux\nattribués" as Gestion
+ usecase "Consulter planning et\nstatistiques calculées" as Planning
+ usecase "Vérifier une référence QR" as Verifier
+ usecase "Valider la présence" as Valider
+ usecase "Contrôler administration,\nhoraire et statut" as Controle
+}
+C -- Auth
+C -- Catalogue
+C -- Reserver
+C -- Modifier
+C -- QR
+C -- Profil
+A -- Auth
+A -- Gestion
+A -- Planning
+A -- Verifier
+A -- Valider
+Reserver ..> Capacite : <<include>>
+Verifier ..> Controle : <<include>>
+Valider ..> Controle : <<include>>
+@enduml

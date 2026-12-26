@@ -1,0 +1,23 @@
+# Chemins du poste d’origine anonymisés pour la livraison Windows ; résultats et compteurs conservés.
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'superstatic@10.0.0',
+npm warn EBADENGINE   required: { node: '20 || 22 || 24' },
+npm warn EBADENGINE   current: { node: 'v26.13.1', npm: '11.20.0' }
+npm warn EBADENGINE }
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated json-ptr@3.1.1: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open '<PROJET_SOURCE>/firebase/node_modules/wrap-ansi/node_modules/ansi-regex/index.d.ts'
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open '<PROJET_SOURCE>/firebase/node_modules/make-dir/node_modules/semver/package.json'
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, write
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open '<PROJET_SOURCE>/firebase/node_modules/lazystream/node_modules/readable-stream/LICENSE'
+npm warn tar TAR_ENTRY_ERROR ENOSPC: no space left on device, open '<PROJET_SOURCE>/firebase/node_modules/duplexify/node_modules/readable-stream/lib/internal/streams/pipeline.js'
+npm warn tar TAR_ENTRY_ERROR ENOENT: no such file or directory, lstat '<PROJET_SOURCE>/firebase/node_modules/googleapis-common/node_modules/gcp-metadata/build/src'
+npm notice
+npm notice New major version of npm available! 11.20.0 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm error A complete log of this run can be found in: <CHEMIN_POSTE_ORIGINE>

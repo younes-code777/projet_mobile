@@ -1,0 +1,65 @@
+classDiagram
+ class AppRepository {
+  <<interface>>
+  +catalogue()
+  +book(user, slot)
+  +cancel(user, appointment)
+  +reschedule(user, appointment, slot)
+  +verifyQr(agent, qr)
+ }
+ class LocalRepository {
+  -Database db
+ }
+ class FirebaseRepository {
+  -FirebaseAuth auth
+  -FirebaseFirestore store
+ }
+ class BookingPolicy {
+  +available(slot, now)
+  +change(user, appointment, now)
+  +validate(agent, appointment, now)
+ }
+ class UserProfile {
+  +String id
+  +UserRole role
+  +String administrationId
+ }
+ class Administration {
+  +String id
+  +String name
+  +String address
+  +String hours
+ }
+ class Category {
+  +String id
+  +String name
+ }
+ class AdministrativeService {
+  +String id
+  +String administrationId
+  +List~String~ documents
+  +int duration
+  +bool active
+ }
+ class TimeSlot {
+  +DateTime start
+  +int capacity
+  +int bookedCount
+  +bool active
+ }
+ class Appointment {
+  +String reference
+  +String qrRef
+  +AppointmentStatus status
+  +DateTime createdAt
+  +DateTime updatedAt
+ }
+ AppRepository <|.. LocalRepository
+ AppRepository <|.. FirebaseRepository
+ LocalRepository ..> BookingPolicy
+ FirebaseRepository ..> BookingPolicy
+ Administration "1" --> "0..*" AdministrativeService
+ Category "1" --> "0..*" AdministrativeService
+ UserProfile "1" --> "0..*" Appointment
+ AdministrativeService "1" --> "0..*" TimeSlot
+ TimeSlot "1" --> "0..*" Appointment
